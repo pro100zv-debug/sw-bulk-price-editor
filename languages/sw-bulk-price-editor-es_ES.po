@@ -1,0 +1,326 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: SW Bulk Price Editor\n"
+"Language: es_ES\n"
+
+#: includes/class-swbpe-admin.php
+msgid "%d left as is"
+msgstr "%d sin cambiar"
+
+#: includes/class-swbpe-admin.php
+msgid "1. Which products"
+msgstr "1. Qué productos"
+
+#: includes/class-swbpe-admin.php
+msgid "2. What to change"
+msgstr "2. Qué cambiar"
+
+#: includes/class-swbpe-admin.php
+msgid "Action"
+msgstr "Acción"
+
+#: includes/class-swbpe-admin.php
+msgid "All categories"
+msgstr "Todas las categorías"
+
+#: includes/class-swbpe-admin.php
+msgid "Any value"
+msgstr "Cualquier valor"
+
+#: includes/class-swbpe-admin.php
+msgid "Apply"
+msgstr "Aplicar"
+
+#: sw-bulk-price-editor.php
+msgid "Bulk change WooCommerce prices by category and attributes: exact price, percentage or amount, with preview and undo."
+msgstr "Cambia precios de WooCommerce en masa por categoría y atributos: precio exacto, porcentaje o importe, con vista previa y deshacer."
+
+#: includes/class-swbpe-admin.php
+msgid "Categories"
+msgstr "Categorías"
+
+#: includes/class-swbpe-admin.php
+msgid "Change"
+msgstr "Cambio"
+
+#: includes/class-swbpe-admin.php
+msgid "Change prices of %d items? You can undo it later in History."
+msgstr "¿Cambiar el precio de %d artículos? Podrás deshacerlo después en Historial."
+
+#: includes/class-swbpe-admin.php
+msgid "Changed"
+msgstr "Cambiados"
+
+#: includes/class-swbpe-admin.php
+msgid "Changing prices: %1$d of %2$d"
+msgstr "Cambiando precios: %1$d de %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "Connection problem. Click Continue in History to resume."
+msgstr "Problema de conexión. Pulsa Continuar en Historial para reanudar."
+
+#: includes/class-swbpe-admin.php
+msgid "Continue"
+msgstr "Continuar"
+
+#: includes/class-swbpe-admin.php
+msgid "Date"
+msgstr "Fecha"
+
+#: includes/class-swbpe-admin.php
+msgid "Decrease by %"
+msgstr "Bajar un %"
+
+#: includes/class-swbpe-admin.php
+msgid "Decrease by amount"
+msgstr "Bajar un importe"
+
+#: includes/class-swbpe-admin.php
+msgid "Discount % from regular price"
+msgstr "Descuento % sobre el precio normal"
+
+#: includes/class-swbpe-admin.php
+msgid "Done"
+msgstr "Hecho"
+
+#: includes/class-swbpe-admin.php
+msgid "Done. Changed: %1$d, skipped: %2$d."
+msgstr "Hecho. Cambiados: %1$d, omitidos: %2$d."
+
+#: includes/class-swbpe-admin.php
+msgid "Done. Restored: %1$d, left as is (changed again later): %2$d."
+msgstr "Hecho. Restaurados: %1$d, sin cambiar (modificados después): %2$d."
+
+#: includes/class-swbpe-admin.php
+msgid "Draft"
+msgstr "Borrador"
+
+#: includes/class-swbpe-admin.php
+msgid "Ending in .90"
+msgstr "Terminado en ,90"
+
+#: includes/class-swbpe-admin.php
+msgid "Ending in .95"
+msgstr "Terminado en ,95"
+
+#: includes/class-swbpe-admin.php
+msgid "Ending in .99"
+msgstr "Terminado en ,99"
+
+#: includes/class-swbpe-admin.php
+msgid "Enter a value."
+msgstr "Introduce un valor."
+
+#: includes/class-swbpe-admin.php
+msgid "Error:"
+msgstr "Error:"
+
+#: includes/class-swbpe-admin.php
+msgid "Filters changed. Click Preview again."
+msgstr "Los filtros han cambiado. Pulsa Vista previa otra vez."
+
+#: includes/class-swbpe-admin.php
+msgid "Found: %1$d · Will change: %2$d"
+msgstr "Encontrados: %1$d · Se cambiarán: %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "History"
+msgstr "Historial"
+
+#: includes/class-swbpe-admin.php
+msgid "Include variations set to \"Any\" value of a selected attribute"
+msgstr "Incluir variaciones con «Cualquier» valor en un atributo seleccionado"
+
+#: includes/class-swbpe-admin.php
+msgid "Increase by %"
+msgstr "Subir un %"
+
+#: includes/class-swbpe-admin.php
+msgid "Increase by amount"
+msgstr "Subir un importe"
+
+#: includes/class-swbpe-admin.php
+msgid "Interrupted"
+msgstr "Interrumpido"
+
+#: includes/class-swbpe-admin.php
+msgid "New price would be zero or less"
+msgstr "El nuevo precio sería cero o menos"
+
+#: includes/class-swbpe-admin.php
+msgid "No changes yet."
+msgstr "Todavía no hay cambios."
+
+#: includes/class-swbpe-admin.php
+msgid "No regular price"
+msgstr "Sin precio normal"
+
+#: includes/class-swbpe-admin.php
+msgid "No rounding"
+msgstr "Sin redondeo"
+
+#: includes/class-swbpe-admin.php
+msgid "No sale price"
+msgstr "Sin precio rebajado"
+
+#: includes/class-swbpe-admin.php
+msgid "Not allowed."
+msgstr "No permitido."
+
+#: includes/class-swbpe-admin.php
+msgid "Nothing matches these filters."
+msgstr "Nada coincide con estos filtros."
+
+#: includes/class-swbpe-admin.php
+msgid "Open"
+msgstr "Abrir"
+
+#: includes/class-swbpe-admin.php
+msgid "Options"
+msgstr "Opciones"
+
+#: includes/class-swbpe-admin.php
+msgid "Pending review"
+msgstr "Pendiente de revisión"
+
+#: includes/class-swbpe-admin.php
+msgid "Preview"
+msgstr "Vista previa"
+
+#: includes/class-swbpe-admin.php
+msgid "Price"
+msgstr "Precio"
+
+#: includes/class-swbpe-admin.php
+msgid "Price stays the same"
+msgstr "El precio no cambia"
+
+#: includes/class-swbpe-admin.php
+msgid "Private"
+msgstr "Privado"
+
+#: includes/class-swbpe-admin.php
+msgid "Product"
+msgstr "Producto"
+
+#: includes/class-swbpe-admin.php
+msgid "Product status"
+msgstr "Estado del producto"
+
+#: includes/class-swbpe-admin.php
+msgid "Product types"
+msgstr "Tipos de producto"
+
+#: includes/class-swbpe-admin.php
+msgid "Published"
+msgstr "Publicado"
+
+#: includes/class-swbpe-admin.php
+msgid "Regular price"
+msgstr "Precio normal"
+
+#: includes/class-swbpe-admin.php
+msgid "Remove sale price"
+msgstr "Quitar precio rebajado"
+
+#: includes/class-swbpe-admin.php
+msgid "Restore the old prices of this change?"
+msgstr "¿Restaurar los precios anteriores de este cambio?"
+
+#: includes/class-swbpe-admin.php
+msgid "Restoring prices: %1$d of %2$d"
+msgstr "Restaurando precios: %1$d de %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "Rounding"
+msgstr "Redondeo"
+
+#: includes/class-swbpe-admin.php
+msgid "Sale price"
+msgstr "Precio rebajado"
+
+#: includes/class-swbpe-admin.php
+msgid "Sale price would not be lower than regular price"
+msgstr "El precio rebajado no sería menor que el normal"
+
+#: includes/class-swbpe-admin.php
+msgid "Searching…"
+msgstr "Buscando…"
+
+#: includes/class-swbpe-admin.php
+msgid "Select at least one product status."
+msgstr "Selecciona al menos un estado de producto."
+
+#: includes/class-swbpe-admin.php
+msgid "Select at least one product type."
+msgstr "Selecciona al menos un tipo de producto."
+
+#: includes/class-swbpe-admin.php
+msgid "Set exact price"
+msgstr "Poner precio exacto"
+
+#: includes/class-swbpe-admin.php
+msgid "Showing the first %d rows."
+msgstr "Se muestran las primeras %d filas."
+
+#: includes/class-swbpe-admin.php
+msgid "Simple products"
+msgstr "Productos simples"
+
+#: includes/class-swbpe-admin.php
+msgid "Skipped — %1$s: %2$d"
+msgstr "Omitidos — %1$s: %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "Status"
+msgstr "Estado"
+
+#: includes/class-swbpe-admin.php
+msgid "Subcategories are included."
+msgstr "Se incluyen las subcategorías."
+
+#: includes/class-swbpe-admin.php
+msgid "The percentage must be less than 100."
+msgstr "El porcentaje debe ser menor que 100."
+
+#: includes/class-swbpe-admin.php
+msgid "The value cannot be negative."
+msgstr "El valor no puede ser negativo."
+
+#: includes/class-swbpe-admin.php
+msgid "Undo"
+msgstr "Deshacer"
+
+#: includes/class-swbpe-admin.php
+msgid "Undo interrupted"
+msgstr "Deshacer interrumpido"
+
+#: includes/class-swbpe-admin.php
+msgid "Undone"
+msgstr "Deshecho"
+
+#: includes/class-swbpe-admin.php
+msgid "Value"
+msgstr "Valor"
+
+#: includes/class-swbpe-admin.php
+msgid "Variations of variable products"
+msgstr "Variaciones de productos variables"
+
+#: includes/class-swbpe-admin.php
+msgid "Whole number"
+msgstr "Número entero"
+
+#: includes/class-swbpe-admin.php
+msgid "Will change"
+msgstr "Se cambiará"
+
+#: includes/class-swbpe-admin.php
+msgid "Within one attribute any selected value matches; between attributes all must match."
+msgstr "Dentro de un atributo vale cualquiera de los valores elegidos; entre atributos deben cumplirse todos."
+
+#: includes/class-swbpe-admin.php
+msgid "−%s%% from regular price"
+msgstr "−%s%% sobre el precio normal"

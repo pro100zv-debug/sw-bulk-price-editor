@@ -1,0 +1,326 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: SW Bulk Price Editor\n"
+"Language: ru_RU\n"
+
+#: includes/class-swbpe-admin.php
+msgid "%d left as is"
+msgstr "%d оставлено как есть"
+
+#: includes/class-swbpe-admin.php
+msgid "1. Which products"
+msgstr "1. Какие товары"
+
+#: includes/class-swbpe-admin.php
+msgid "2. What to change"
+msgstr "2. Что изменить"
+
+#: includes/class-swbpe-admin.php
+msgid "Action"
+msgstr "Действие"
+
+#: includes/class-swbpe-admin.php
+msgid "All categories"
+msgstr "Все категории"
+
+#: includes/class-swbpe-admin.php
+msgid "Any value"
+msgstr "Любое значение"
+
+#: includes/class-swbpe-admin.php
+msgid "Apply"
+msgstr "Применить"
+
+#: sw-bulk-price-editor.php
+msgid "Bulk change WooCommerce prices by category and attributes: exact price, percentage or amount, with preview and undo."
+msgstr "Массовое изменение цен WooCommerce по категориям и атрибутам: точная цена, процент или сумма, с предпросмотром и отменой."
+
+#: includes/class-swbpe-admin.php
+msgid "Categories"
+msgstr "Категории"
+
+#: includes/class-swbpe-admin.php
+msgid "Change"
+msgstr "Изменение"
+
+#: includes/class-swbpe-admin.php
+msgid "Change prices of %d items? You can undo it later in History."
+msgstr "Изменить цены у %d позиций? Отменить можно потом в Истории."
+
+#: includes/class-swbpe-admin.php
+msgid "Changed"
+msgstr "Изменено"
+
+#: includes/class-swbpe-admin.php
+msgid "Changing prices: %1$d of %2$d"
+msgstr "Меняем цены: %1$d из %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "Connection problem. Click Continue in History to resume."
+msgstr "Проблема со связью. Нажмите «Продолжить» в Истории, чтобы возобновить."
+
+#: includes/class-swbpe-admin.php
+msgid "Continue"
+msgstr "Продолжить"
+
+#: includes/class-swbpe-admin.php
+msgid "Date"
+msgstr "Дата"
+
+#: includes/class-swbpe-admin.php
+msgid "Decrease by %"
+msgstr "Уменьшить на %"
+
+#: includes/class-swbpe-admin.php
+msgid "Decrease by amount"
+msgstr "Уменьшить на сумму"
+
+#: includes/class-swbpe-admin.php
+msgid "Discount % from regular price"
+msgstr "Скидка % от обычной цены"
+
+#: includes/class-swbpe-admin.php
+msgid "Done"
+msgstr "Готово"
+
+#: includes/class-swbpe-admin.php
+msgid "Done. Changed: %1$d, skipped: %2$d."
+msgstr "Готово. Изменено: %1$d, пропущено: %2$d."
+
+#: includes/class-swbpe-admin.php
+msgid "Done. Restored: %1$d, left as is (changed again later): %2$d."
+msgstr "Готово. Восстановлено: %1$d, оставлено как есть (их меняли позже): %2$d."
+
+#: includes/class-swbpe-admin.php
+msgid "Draft"
+msgstr "Черновик"
+
+#: includes/class-swbpe-admin.php
+msgid "Ending in .90"
+msgstr "С окончанием ,90"
+
+#: includes/class-swbpe-admin.php
+msgid "Ending in .95"
+msgstr "С окончанием ,95"
+
+#: includes/class-swbpe-admin.php
+msgid "Ending in .99"
+msgstr "С окончанием ,99"
+
+#: includes/class-swbpe-admin.php
+msgid "Enter a value."
+msgstr "Введите значение."
+
+#: includes/class-swbpe-admin.php
+msgid "Error:"
+msgstr "Ошибка:"
+
+#: includes/class-swbpe-admin.php
+msgid "Filters changed. Click Preview again."
+msgstr "Фильтры изменились. Нажмите «Предпросмотр» ещё раз."
+
+#: includes/class-swbpe-admin.php
+msgid "Found: %1$d · Will change: %2$d"
+msgstr "Найдено: %1$d · Изменится: %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "History"
+msgstr "История"
+
+#: includes/class-swbpe-admin.php
+msgid "Include variations set to \"Any\" value of a selected attribute"
+msgstr "Включать вариации с «Любым» значением выбранного атрибута"
+
+#: includes/class-swbpe-admin.php
+msgid "Increase by %"
+msgstr "Увеличить на %"
+
+#: includes/class-swbpe-admin.php
+msgid "Increase by amount"
+msgstr "Увеличить на сумму"
+
+#: includes/class-swbpe-admin.php
+msgid "Interrupted"
+msgstr "Прервано"
+
+#: includes/class-swbpe-admin.php
+msgid "New price would be zero or less"
+msgstr "Новая цена получится нулевой или меньше"
+
+#: includes/class-swbpe-admin.php
+msgid "No changes yet."
+msgstr "Изменений пока нет."
+
+#: includes/class-swbpe-admin.php
+msgid "No regular price"
+msgstr "Нет обычной цены"
+
+#: includes/class-swbpe-admin.php
+msgid "No rounding"
+msgstr "Без округления"
+
+#: includes/class-swbpe-admin.php
+msgid "No sale price"
+msgstr "Нет цены распродажи"
+
+#: includes/class-swbpe-admin.php
+msgid "Not allowed."
+msgstr "Недостаточно прав."
+
+#: includes/class-swbpe-admin.php
+msgid "Nothing matches these filters."
+msgstr "Под эти фильтры ничего не подходит."
+
+#: includes/class-swbpe-admin.php
+msgid "Open"
+msgstr "Открыть"
+
+#: includes/class-swbpe-admin.php
+msgid "Options"
+msgstr "Параметры"
+
+#: includes/class-swbpe-admin.php
+msgid "Pending review"
+msgstr "На утверждении"
+
+#: includes/class-swbpe-admin.php
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: includes/class-swbpe-admin.php
+msgid "Price"
+msgstr "Цена"
+
+#: includes/class-swbpe-admin.php
+msgid "Price stays the same"
+msgstr "Цена не меняется"
+
+#: includes/class-swbpe-admin.php
+msgid "Private"
+msgstr "Личный"
+
+#: includes/class-swbpe-admin.php
+msgid "Product"
+msgstr "Товар"
+
+#: includes/class-swbpe-admin.php
+msgid "Product status"
+msgstr "Статус товара"
+
+#: includes/class-swbpe-admin.php
+msgid "Product types"
+msgstr "Типы товаров"
+
+#: includes/class-swbpe-admin.php
+msgid "Published"
+msgstr "Опубликован"
+
+#: includes/class-swbpe-admin.php
+msgid "Regular price"
+msgstr "Обычная цена"
+
+#: includes/class-swbpe-admin.php
+msgid "Remove sale price"
+msgstr "Убрать цену распродажи"
+
+#: includes/class-swbpe-admin.php
+msgid "Restore the old prices of this change?"
+msgstr "Вернуть старые цены этого изменения?"
+
+#: includes/class-swbpe-admin.php
+msgid "Restoring prices: %1$d of %2$d"
+msgstr "Возвращаем цены: %1$d из %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "Rounding"
+msgstr "Округление"
+
+#: includes/class-swbpe-admin.php
+msgid "Sale price"
+msgstr "Цена распродажи"
+
+#: includes/class-swbpe-admin.php
+msgid "Sale price would not be lower than regular price"
+msgstr "Цена распродажи получится не ниже обычной"
+
+#: includes/class-swbpe-admin.php
+msgid "Searching…"
+msgstr "Ищем…"
+
+#: includes/class-swbpe-admin.php
+msgid "Select at least one product status."
+msgstr "Выберите хотя бы один статус товара."
+
+#: includes/class-swbpe-admin.php
+msgid "Select at least one product type."
+msgstr "Выберите хотя бы один тип товара."
+
+#: includes/class-swbpe-admin.php
+msgid "Set exact price"
+msgstr "Задать точную цену"
+
+#: includes/class-swbpe-admin.php
+msgid "Showing the first %d rows."
+msgstr "Показаны первые %d строк."
+
+#: includes/class-swbpe-admin.php
+msgid "Simple products"
+msgstr "Простые товары"
+
+#: includes/class-swbpe-admin.php
+msgid "Skipped — %1$s: %2$d"
+msgstr "Пропущено — %1$s: %2$d"
+
+#: includes/class-swbpe-admin.php
+msgid "Status"
+msgstr "Статус"
+
+#: includes/class-swbpe-admin.php
+msgid "Subcategories are included."
+msgstr "Подкатегории включаются."
+
+#: includes/class-swbpe-admin.php
+msgid "The percentage must be less than 100."
+msgstr "Процент должен быть меньше 100."
+
+#: includes/class-swbpe-admin.php
+msgid "The value cannot be negative."
+msgstr "Значение не может быть отрицательным."
+
+#: includes/class-swbpe-admin.php
+msgid "Undo"
+msgstr "Отменить"
+
+#: includes/class-swbpe-admin.php
+msgid "Undo interrupted"
+msgstr "Отмена прервана"
+
+#: includes/class-swbpe-admin.php
+msgid "Undone"
+msgstr "Отменено"
+
+#: includes/class-swbpe-admin.php
+msgid "Value"
+msgstr "Значение"
+
+#: includes/class-swbpe-admin.php
+msgid "Variations of variable products"
+msgstr "Вариации вариативных товаров"
+
+#: includes/class-swbpe-admin.php
+msgid "Whole number"
+msgstr "Целое число"
+
+#: includes/class-swbpe-admin.php
+msgid "Will change"
+msgstr "Изменится"
+
+#: includes/class-swbpe-admin.php
+msgid "Within one attribute any selected value matches; between attributes all must match."
+msgstr "Внутри одного атрибута подходит любое выбранное значение; между атрибутами должны совпасть все."
+
+#: includes/class-swbpe-admin.php
+msgid "−%s%% from regular price"
+msgstr "−%s%% от обычной цены"

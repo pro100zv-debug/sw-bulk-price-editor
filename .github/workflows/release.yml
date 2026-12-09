@@ -1,0 +1,65 @@
+name: Release
+
+# Push to main with a new "Version:" in sw-bulk-price-editor.php → tag, release and zip.
+# A release published by hand only gets the zip attached.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: |
+          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' sw-bulk-price-editor.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip if release exists
+        id: exists
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build zip
+        if: steps.exists.outputs.skip != '1'
+        run: |
+          mkdir -p build/sw-bulk-price-editor
+          rsync -a ./ build/sw-bulk-price-editor/ \
+            --exclude .git --exclude .github --exclude build \
+            --exclude README.md --exclude RELEASE_NOTES.md \
+            --exclude tools --exclude tests --exclude docs
+          cd build && zip -qr sw-bulk-price-editor.zip sw-bulk-price-editor
+
+      - name: Create release
+        if: github.event_name == 'push' && steps.exists.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" build/sw-bulk-price-editor.zip \
+            --title "${{ steps.v.outputs.version }}" \
+            --notes-file RELEASE_NOTES.md \
+            --target "${{ github.sha }}"
+
+      - name: Attach zip to manual release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ steps.v.outputs.tag }}" build/sw-bulk-price-editor.zip --clobber

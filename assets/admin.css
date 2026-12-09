@@ -1,0 +1,94 @@
+.swbpe .swbpe-ver {
+	font-size: 13px;
+	font-weight: 400;
+	color: #8c8f94;
+	margin-left: 6px;
+}
+
+.swbpe-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 4px 20px 16px;
+	margin: 16px 0;
+	max-width: 1100px;
+}
+
+.swbpe-card h2 {
+	font-size: 15px;
+	margin: 14px 0 6px;
+}
+
+.swbpe .form-table th {
+	width: 200px;
+	padding-top: 14px;
+	padding-bottom: 14px;
+}
+
+.swbpe .form-table td {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+.swbpe .swbpe-select {
+	width: 100%;
+	max-width: 520px;
+}
+
+.swbpe .select2-container {
+	max-width: 520px;
+}
+
+.swbpe-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.swbpe-msg {
+	color: #50575e;
+}
+
+.swbpe-progress {
+	max-width: 1100px;
+}
+
+.swbpe-bar {
+	height: 10px;
+	background: #f0f0f1;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.swbpe-bar span {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: #2271b1;
+	transition: width 0.2s ease;
+}
+
+.swbpe-reasons {
+	margin: 0 0 10px;
+	color: #8a5a00;
+}
+
+.swbpe-table td,
+.swbpe-table th {
+	vertical-align: middle;
+}
+
+.swbpe-table .swbpe-skip td {
+	color: #8c8f94;
+}
+
+.swbpe-old {
+	color: #8c8f94;
+	text-decoration: line-through;
+}
+
+.swbpe-id {
+	color: #a7aaad;
+	font-size: 12px;
+}
