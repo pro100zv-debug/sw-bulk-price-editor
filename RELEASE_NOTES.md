@@ -1,3 +1,3 @@
-**EN** — Fix: a fatal error could appear once when WordPress checked for plugin updates (a file of the update module was missing).
+**EN** — Fix: attributes that are set on the product but not used for variations (for example, one color per product with variations only by size) now match in the filters.
 
-**ES** — Corrección: podía aparecer una vez un error crítico al comprobar actualizaciones del plugin (faltaba un archivo del módulo de actualizaciones).
+**ES** — Corrección: los atributos del producto que no se usan para variaciones (por ejemplo, un color por producto y variaciones solo por talla) ahora se tienen en cuenta en los filtros.

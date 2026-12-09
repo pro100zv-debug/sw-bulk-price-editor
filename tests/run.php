@@ -223,6 +223,24 @@ variation( 206, 200, 'private', 'negro', 'm', '15' ); // Disabled variation.
 product( 300, 'variable', 'publish', 'Polo variable', array( 11, 20, 30 ) );
 variation( 301, 300, 'publish', 'negro', 'm', '20' );
 
+function variation_size_only( $id, $parent, $talla, $reg ) {
+	global $db;
+	$db->insert( 'wp_posts', array( 'ID' => $id, 'post_type' => 'product_variation', 'post_status' => 'publish', 'post_parent' => $parent, 'post_title' => "Var $id" ) );
+	set_meta( $id, 'attribute_pa_talla', $talla );
+	set_meta( $id, '_regular_price', $reg );
+	set_meta( $id, '_sale_price', '' );
+}
+// Like buje.es: one color per product (parent attribute), variations only by size.
+$db->insert( 'wp_terms', array( 'term_id' => 13, 'slug' => 'sudaderas' ) );
+$db->insert( 'wp_term_taxonomy', array( 'term_taxonomy_id' => 13, 'term_id' => 13, 'taxonomy' => 'product_cat' ) );
+$db->insert( 'wp_terms', array( 'term_id' => 23, 'slug' => 'manzana' ) );
+$db->insert( 'wp_term_taxonomy', array( 'term_taxonomy_id' => 23, 'term_id' => 23, 'taxonomy' => 'pa_color' ) );
+product( 400, 'variable', 'publish', 'Deep Wheel', array( 13, 23, 30, 31 ) );
+variation_size_only( 401, 400, 'm', '22.90' );
+variation_size_only( 402, 400, 'l', '22.90' );
+product( 410, 'variable', 'publish', 'Eco Urbano', array( 13, 22, 30 ) );
+variation_size_only( 411, 410, 'm', '22.90' );
+
 function resolved( $over = array() ) {
 	return array_merge(
 		array(
@@ -297,13 +315,17 @@ $q = fn( $over ) => SWBPE_Query::find_ids( resolved( $over ), $db );
 
 check( 'negro + M in Camisetas', $q( array( 'cat_tt' => array( 10 ), 'attrs' => array( $color( array( 'negro' ), array( 20 ) ), $talla( array( 'm' ), array( 30 ) ) ) ) ), array( 100, 201, 204, 206 ) );
 check( 'same without "Any"', $q( array( 'cat_tt' => array( 10 ), 'include_any' => false, 'attrs' => array( $color( array( 'negro' ), array( 20 ) ), $talla( array( 'm' ), array( 30 ) ) ) ) ), array( 100, 201, 206 ) );
-check( 'blanco OR verde', $q( array( 'attrs' => array( $color( array( 'blanco', 'verde' ), array( 21, 22 ) ) ) ) ), array( 101, 203, 204 ) );
+check( 'blanco OR verde', $q( array( 'cat_tt' => array( 10, 11 ), 'attrs' => array( $color( array( 'blanco', 'verde' ), array( 21, 22 ) ) ) ) ), array( 101, 203, 204 ) );
 check( 'Polos, published + draft', $q( array( 'cat_tt' => array( 11 ), 'statuses' => array( 'publish', 'draft' ) ) ), array( 102, 301 ) );
 check( 'only simple', $q( array( 'types' => array( 'simple' ) ) ), array( 100, 101 ) );
-check( 'only variations, no filters', $q( array( 'types' => array( 'variable' ) ) ), array( 201, 202, 203, 204, 206, 301 ) );
-check( 'verde only: "Any" needs parent with verde', $q( array( 'attrs' => array( $color( array( 'verde' ), array( 22 ) ) ) ) ), array() );
+check( 'only variations, no attribute filters', $q( array( 'types' => array( 'variable' ), 'cat_tt' => array( 10, 11 ) ) ), array( 201, 202, 203, 204, 206, 301 ) );
+check( 'verde only: "Any" needs parent with verde', $q( array( 'cat_tt' => array( 10, 11 ), 'attrs' => array( $color( array( 'verde' ), array( 22 ) ) ) ) ), array() );
 check( 'deleted value → nothing', $q( array( 'attrs' => array( $color( array(), array() ) ) ) ), array() );
 check( 'empty category → nothing', $q( array( 'cat_tt' => array() ) ), array() );
+
+check( 'parent-level color (variations only by size)', $q( array( 'cat_tt' => array( 13 ), 'attrs' => array( $color( array( 'manzana' ), array( 23 ) ) ) ) ), array( 401, 402 ) );
+check( 'parent-level color + variation size', $q( array( 'cat_tt' => array( 13 ), 'attrs' => array( $color( array( 'manzana', 'verde' ), array( 23, 22 ) ), $talla( array( 'm' ), array( 30 ) ) ) ) ), array( 401, 411 ) );
+check( 'parent-level color, works without "Any" too', $q( array( 'cat_tt' => array( 13 ), 'include_any' => false, 'attrs' => array( $color( array( 'verde' ), array( 22 ) ) ) ) ), array( 411 ) );
 
 $rows = SWBPE_Query::fetch_rows( array( 101, 203 ), $db );
 check( 'fetch_rows prices', array( $rows[101]['regular'], $rows[101]['sale'], $rows[203]['sale'], $rows[203]['parent'] ), array( '12', '9', '14', 200 ) );

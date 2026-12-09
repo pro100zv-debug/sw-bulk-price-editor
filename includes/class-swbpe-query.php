@@ -198,10 +198,19 @@ class SWBPE_Query {
 		}
 
 		foreach ( $r['attrs'] as $a ) {
+			// 1) The variation itself has one of the selected values.
 			$match  = "v.ID IN (SELECT post_id FROM {$pm} WHERE meta_key = %s AND meta_value IN (" . self::ph( $a['slugs'], '%s' ) . '))';
 			$args[] = $a['meta_key'];
 			$args   = array_merge( $args, $a['slugs'] );
 
+			// 2) The attribute is not used for variations (e.g. one color per product,
+			// variations only by size): the parent product must have the value.
+			$match .= " OR (v.ID NOT IN (SELECT post_id FROM {$pm} WHERE meta_key = %s)";
+			$match .= " AND p.ID IN (SELECT object_id FROM {$tr} WHERE term_taxonomy_id IN (" . self::ph( $a['tt'], '%d' ) . ')))';
+			$args[] = $a['meta_key'];
+			$args   = array_merge( $args, $a['tt'] );
+
+			// 3) The variation is set to "Any <attribute>".
 			if ( $r['include_any'] ) {
 				$match .= " OR (v.ID IN (SELECT post_id FROM {$pm} WHERE meta_key = %s AND meta_value = '')";
 				$match .= " AND p.ID IN (SELECT object_id FROM {$tr} WHERE term_taxonomy_id IN (" . self::ph( $a['tt'], '%d' ) . ')))';

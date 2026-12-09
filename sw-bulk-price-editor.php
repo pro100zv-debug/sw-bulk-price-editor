@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          SW Bulk Price Editor
  * Description:          Bulk change WooCommerce prices by category and attributes: exact price, percentage or amount, with preview and undo.
- * Version:              1.0.1
+ * Version:              1.0.2
  * Requires at least:    6.0
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SWBPE_VERSION', '1.0.1' );
+define( 'SWBPE_VERSION', '1.0.2' );
 define( 'SWBPE_FILE', __FILE__ );
 define( 'SWBPE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SWBPE_URL', plugin_dir_url( __FILE__ ) );
