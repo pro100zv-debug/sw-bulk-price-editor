@@ -1,3 +1,3 @@
-**EN** — New plugin icon and banner on the WordPress update screens.
+**EN** — Fix: History descriptions are always shown in the current admin language, including changes saved earlier in another language.
 
-**ES** — Nuevo icono y banner del plugin en las pantallas de actualización de WordPress.
+**ES** — Corrección: las descripciones del Historial se muestran siempre en el idioma actual del escritorio, también las de cambios guardados antes en otro idioma.

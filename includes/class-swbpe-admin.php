@@ -335,13 +335,70 @@ class SWBPE_Admin {
 			}
 			$html .= '<tr>';
 			$html .= '<td>' . esc_html( mysql2date( get_option( 'date_format' ) . ' H:i', $run['created_at'] ) ) . '</td>';
-			$html .= '<td>' . esc_html( $run['summary'] ) . '</td>';
+			$html .= '<td>' . esc_html( self::display_summary( $run ) ) . '</td>';
 			$html .= '<td>' . esc_html( (int) $run['updated'] . ' / ' . (int) $run['total'] ) . '</td>';
 			$html .= '<td>' . esc_html( $status ) . '</td>';
 			$html .= '<td>' . $button . '</td>';
 			$html .= '</tr>';
 		}
 		return $html . '</tbody></table>';
+	}
+
+	/**
+	 * Price part of a summary, in the current admin language.
+	 *
+	 * @param array $rule Rule.
+	 * @return string
+	 */
+	public static function price_summary( array $rule ) {
+		$ops    = self::ops();
+		$rounds = self::roundings();
+		$op     = isset( $rule['op'], $ops[ $rule['op'] ] ) ? $rule['op'] : 'set';
+		$price  = ( isset( $rule['target'] ) && 'sale' === $rule['target'] ) ? __( 'Sale price', 'sw-bulk-price-editor' ) : __( 'Regular price', 'sw-bulk-price-editor' );
+		$v      = wc_format_localized_decimal( isset( $rule['value'] ) ? (string) $rule['value'] : '' );
+		$forms  = array(
+			'set'                 => '= ' . $v,
+			'inc_pct'             => '+' . $v . '%',
+			'dec_pct'             => '−' . $v . '%',
+			'inc_amt'             => '+' . $v,
+			'dec_amt'             => '−' . $v,
+			/* translators: %s: percentage. */
+			'sale_pct_of_regular' => sprintf( __( '−%s%% from regular price', 'sw-bulk-price-editor' ), $v ),
+			'clear_sale'          => $ops['clear_sale'],
+		);
+		$what   = $price . ': ' . $forms[ $op ];
+		if ( 'clear_sale' !== $op && isset( $rule['rounding'], $rounds[ $rule['rounding'] ] ) && 'none' !== $rule['rounding'] ) {
+			$what .= ', ' . $rounds[ $rule['rounding'] ];
+		}
+		return $what;
+	}
+
+	/**
+	 * Summary of a stored run in the current admin language.
+	 *
+	 * The price part is rebuilt from the stored rule; the "Categories" label is
+	 * translated; category and attribute names stay as they are in the store.
+	 * Works for runs saved in any language (English, Spanish, Russian).
+	 *
+	 * @param array $run Run row.
+	 * @return string
+	 */
+	public static function display_summary( array $run ) {
+		$parts = explode( ' · ', (string) $run['summary'] );
+		$rule  = json_decode( (string) $run['rule'], true );
+		if ( is_array( $rule ) ) {
+			$parts[0] = self::price_summary( $rule );
+		}
+		$labels = array( 'Categories', 'Categorías', 'Категории' );
+		foreach ( $parts as $i => $part ) {
+			foreach ( $labels as $label ) {
+				if ( 0 === strpos( $part, $label . ': ' ) ) {
+					$parts[ $i ] = __( 'Categories', 'sw-bulk-price-editor' ) . substr( $part, strlen( $label ) );
+					break;
+				}
+			}
+		}
+		return implode( ' · ', $parts );
 	}
 
 	/**
@@ -352,27 +409,8 @@ class SWBPE_Admin {
 	 * @return string
 	 */
 	private function summary( array $f, array $rule ) {
-		$ops    = self::ops();
-		$rounds = self::roundings();
-		$parts  = array();
-
-		$price = 'sale' === $rule['target'] ? __( 'Sale price', 'sw-bulk-price-editor' ) : __( 'Regular price', 'sw-bulk-price-editor' );
-		$v     = wc_format_localized_decimal( (string) $rule['value'] );
-		$forms = array(
-			'set'                 => '= ' . $v,
-			'inc_pct'             => '+' . $v . '%',
-			'dec_pct'             => '−' . $v . '%',
-			'inc_amt'             => '+' . $v,
-			'dec_amt'             => '−' . $v,
-			/* translators: %s: percentage. */
-			'sale_pct_of_regular' => sprintf( __( '−%s%% from regular price', 'sw-bulk-price-editor' ), $v ),
-			'clear_sale'          => $ops['clear_sale'],
-		);
-		$what = $price . ': ' . $forms[ $rule['op'] ];
-		if ( 'clear_sale' !== $rule['op'] && 'none' !== $rule['rounding'] ) {
-			$what .= ', ' . $rounds[ $rule['rounding'] ];
-		}
-		$parts[] = $what;
+		$parts   = array();
+		$parts[] = self::price_summary( $rule );
 
 		if ( $f['categories'] ) {
 			$names = array();

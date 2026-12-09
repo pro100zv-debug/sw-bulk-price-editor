@@ -50,13 +50,14 @@ function get_terms( $a ) {
 class SWBPE_Log {
 	public static function latest_runs() {
 		return array(
-			array( 'id' => 7, 'created_at' => '2026-12-09 10:00:00', 'summary' => 'Regular price: +10%', 'updated' => 4, 'total' => 4, 'status' => 'done', 'conflicts' => 0 ),
-			array( 'id' => 6, 'created_at' => '2026-12-09 09:00:00', 'summary' => 'Sale price: = 9', 'updated' => 2, 'total' => 9, 'status' => 'running', 'conflicts' => 0 ),
+			array( 'id' => 7, 'created_at' => '2026-12-09 10:00:00', 'summary' => 'Regular price: +10%', 'rule' => '{"target":"regular","op":"inc_pct","value":10,"rounding":"none"}', 'updated' => 4, 'total' => 4, 'status' => 'done', 'conflicts' => 0 ),
+			array( 'id' => 6, 'created_at' => '2026-12-09 09:00:00', 'summary' => 'Sale price: = 9', 'rule' => '{"target":"sale","op":"set","value":9,"rounding":"none"}', 'updated' => 2, 'total' => 9, 'status' => 'running', 'conflicts' => 0 ),
 		);
 	}
 }
 function mysql2date( $f, $d ) { return $d; }
 function get_option() { return 'Y-m-d'; }
+function wc_format_localized_decimal( $v ) { return str_replace( '.', ',', (string) $v ); }
 
 require dirname( __DIR__ ) . '/includes/class-swbpe-admin.php';
 

@@ -37,6 +37,7 @@ WordPress 6.0+, WooCommerce 7.0+, PHP 7.4+. Solo atributos globales (Productos â
 
 ```
 php tests/run.php
+php tests/summary.php
 php tests/ui-render.php > /tmp/swbpe.html && python3 tests/ui-test.py /tmp/swbpe.html
 ```
 
