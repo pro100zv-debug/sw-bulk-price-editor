@@ -8,7 +8,7 @@ Plugin de WooCommerce para cambiar precios en masa: filtras productos por catego
 
 ## Funciones
 
-- Filtros: tipo de producto (simples y/o variaciones), categorías (incluye subcategorías), cualquier atributo global y estado del producto.
+- Filtros: tipo de producto (simples y/o variaciones), categorías (incluye subcategorías), productos concretos (búsqueda por nombre o SKU), cualquier atributo global y estado del producto.
 - Dentro de un atributo vale cualquiera de los valores elegidos; entre atributos deben cumplirse todos.
 - Opcional: incluir variaciones configuradas como «Cualquier color», «Cualquier talla», etc.
 - Acciones: poner precio exacto, subir o bajar un % o un importe, descuento % sobre el precio normal, quitar el precio rebajado.

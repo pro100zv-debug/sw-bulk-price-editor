@@ -1,3 +1,3 @@
-**EN** — Fix: History descriptions are always shown in the current admin language, including changes saved earlier in another language.
+**EN** — New "Products" filter: search by name or SKU and change the prices of specific products only. A variable product includes all its variations. Works together with categories and attributes.
 
-**ES** — Corrección: las descripciones del Historial se muestran siempre en el idioma actual del escritorio, también las de cambios guardados antes en otro idioma.
+**ES** — Nuevo filtro «Productos»: busque por nombre o SKU y cambie solo el precio de productos concretos. Un producto variable incluye todas sus variaciones. Se combina con categorías y atributos.

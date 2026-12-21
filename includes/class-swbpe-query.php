@@ -29,6 +29,8 @@ class SWBPE_Query {
 
 		$categories = isset( $in['categories'] ) ? array_values( array_filter( array_map( 'absint', (array) $in['categories'] ) ) ) : array();
 
+		$products = isset( $in['products'] ) ? array_values( array_unique( array_filter( array_map( 'absint', (array) $in['products'] ) ) ) ) : array();
+
 		$attrs = array();
 		if ( ! empty( $in['attr'] ) && is_array( $in['attr'] ) ) {
 			$allowed = function_exists( 'wc_get_attribute_taxonomy_names' ) ? wc_get_attribute_taxonomy_names() : array();
@@ -48,6 +50,7 @@ class SWBPE_Query {
 			'types'       => $types,
 			'statuses'    => $statuses,
 			'categories'  => $categories,
+			'products'    => $products,
 			'attrs'       => $attrs,
 			'include_any' => ! empty( $in['include_any'] ),
 		);
@@ -107,6 +110,7 @@ class SWBPE_Query {
 			'statuses'    => $f['statuses'],
 			'type_tt'     => $type_tt,
 			'cat_tt'      => $cat_tt,
+			'products'    => isset( $f['products'] ) ? $f['products'] : array(),
 			'attrs'       => $attrs,
 			'include_any' => $f['include_any'],
 		);
@@ -115,7 +119,8 @@ class SWBPE_Query {
 	/**
 	 * Returns IDs of simple products and variations to update.
 	 *
-	 * Inside one attribute any of the selected values matches; between
+	 * Selected products (if any) limit the search to those products and their
+	 * variations. Inside one attribute any of the selected values matches; between
 	 * attributes all must match. Variations set to "Any <attribute>" match
 	 * when include_any is on and the parent product has one of the values.
 	 *
@@ -166,6 +171,10 @@ class SWBPE_Query {
 			$sql .= " AND p.ID IN (SELECT object_id FROM {$tr} WHERE term_taxonomy_id IN (" . self::ph( $r['cat_tt'], '%d' ) . '))';
 			$args = array_merge( $args, $r['cat_tt'] );
 		}
+		if ( ! empty( $r['products'] ) ) {
+			$sql .= ' AND p.ID IN (' . self::ph( $r['products'], '%d' ) . ')';
+			$args = array_merge( $args, $r['products'] );
+		}
 		foreach ( $r['attrs'] as $a ) {
 			$sql .= " AND p.ID IN (SELECT object_id FROM {$tr} WHERE term_taxonomy_id IN (" . self::ph( $a['tt'], '%d' ) . '))';
 			$args = array_merge( $args, $a['tt'] );
@@ -195,6 +204,10 @@ class SWBPE_Query {
 		if ( null !== $r['cat_tt'] ) {
 			$sql .= " AND p.ID IN (SELECT object_id FROM {$tr} WHERE term_taxonomy_id IN (" . self::ph( $r['cat_tt'], '%d' ) . '))';
 			$args = array_merge( $args, $r['cat_tt'] );
+		}
+		if ( ! empty( $r['products'] ) ) {
+			$sql .= ' AND p.ID IN (' . self::ph( $r['products'], '%d' ) . ')';
+			$args = array_merge( $args, $r['products'] );
 		}
 
 		foreach ( $r['attrs'] as $a ) {

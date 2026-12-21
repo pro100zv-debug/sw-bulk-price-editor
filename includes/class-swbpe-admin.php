@@ -175,6 +175,13 @@ class SWBPE_Admin {
 								<p class="description"><?php esc_html_e( 'Subcategories are included.', 'sw-bulk-price-editor' ); ?></p>
 							</td>
 						</tr>
+						<tr>
+							<th scope="row"><label for="swbpe-products"><?php esc_html_e( 'Products', 'sw-bulk-price-editor' ); ?></label></th>
+							<td>
+								<select id="swbpe-products" name="f[products][]" multiple class="wc-product-search swbpe-select" data-action="woocommerce_json_search_products" data-placeholder="<?php esc_attr_e( 'All products', 'sw-bulk-price-editor' ); ?>"></select>
+								<p class="description"><?php esc_html_e( 'Search by name or SKU. A variable product includes all its variations.', 'sw-bulk-price-editor' ); ?></p>
+							</td>
+						</tr>
 						<?php foreach ( $attributes as $attr ) : ?>
 							<?php
 							$tax   = wc_attribute_taxonomy_name( $attr->attribute_name );
@@ -389,12 +396,17 @@ class SWBPE_Admin {
 		if ( is_array( $rule ) ) {
 			$parts[0] = self::price_summary( $rule );
 		}
-		$labels = array( 'Categories', 'Categorías', 'Категории' );
+		$labels = array(
+			'Categories' => array( 'Categories', 'Categorías', 'Категории' ),
+			'Products'   => array( 'Products', 'Productos', 'Товары' ),
+		);
 		foreach ( $parts as $i => $part ) {
-			foreach ( $labels as $label ) {
-				if ( 0 === strpos( $part, $label . ': ' ) ) {
-					$parts[ $i ] = __( 'Categories', 'sw-bulk-price-editor' ) . substr( $part, strlen( $label ) );
-					break;
+			foreach ( $labels as $key => $variants ) {
+				foreach ( $variants as $label ) {
+					if ( 0 === strpos( $part, $label . ': ' ) ) {
+						$parts[ $i ] = ( 'Products' === $key ? __( 'Products', 'sw-bulk-price-editor' ) : __( 'Categories', 'sw-bulk-price-editor' ) ) . substr( $part, strlen( $label ) );
+						break 2;
+					}
 				}
 			}
 		}
@@ -421,6 +433,14 @@ class SWBPE_Admin {
 				}
 			}
 			$parts[] = __( 'Categories', 'sw-bulk-price-editor' ) . ': ' . implode( ', ', $names );
+		}
+		if ( ! empty( $f['products'] ) ) {
+			$names = array();
+			foreach ( $f['products'] as $id ) {
+				$title = get_the_title( $id );
+				$names[] = '' !== $title ? $title : '#' . $id;
+			}
+			$parts[] = __( 'Products', 'sw-bulk-price-editor' ) . ': ' . implode( ', ', $names );
 		}
 		foreach ( $f['attrs'] as $tax => $slugs ) {
 			$names = array();

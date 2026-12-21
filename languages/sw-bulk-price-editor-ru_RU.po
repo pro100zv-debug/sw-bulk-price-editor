@@ -26,6 +26,10 @@ msgid "All categories"
 msgstr "Все категории"
 
 #: includes/class-swbpe-admin.php
+msgid "All products"
+msgstr "Все товары"
+
+#: includes/class-swbpe-admin.php
 msgid "Any value"
 msgstr "Любое значение"
 
@@ -214,6 +218,10 @@ msgid "Product types"
 msgstr "Типы товаров"
 
 #: includes/class-swbpe-admin.php
+msgid "Products"
+msgstr "Товары"
+
+#: includes/class-swbpe-admin.php
 msgid "Published"
 msgstr "Опубликован"
 
@@ -244,6 +252,10 @@ msgstr "Цена распродажи"
 #: includes/class-swbpe-admin.php
 msgid "Sale price would not be lower than regular price"
 msgstr "Цена распродажи получится не ниже обычной"
+
+#: includes/class-swbpe-admin.php
+msgid "Search by name or SKU. A variable product includes all its variations."
+msgstr "Поиск по названию или артикулу. Вариативный товар включает все свои вариации."
 
 #: includes/class-swbpe-admin.php
 msgid "Searching…"

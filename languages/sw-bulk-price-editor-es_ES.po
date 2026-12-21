@@ -26,6 +26,10 @@ msgid "All categories"
 msgstr "Todas las categorías"
 
 #: includes/class-swbpe-admin.php
+msgid "All products"
+msgstr "Todos los productos"
+
+#: includes/class-swbpe-admin.php
 msgid "Any value"
 msgstr "Cualquier valor"
 
@@ -214,6 +218,10 @@ msgid "Product types"
 msgstr "Tipos de producto"
 
 #: includes/class-swbpe-admin.php
+msgid "Products"
+msgstr "Productos"
+
+#: includes/class-swbpe-admin.php
 msgid "Published"
 msgstr "Publicado"
 
@@ -244,6 +252,10 @@ msgstr "Precio rebajado"
 #: includes/class-swbpe-admin.php
 msgid "Sale price would not be lower than regular price"
 msgstr "El precio rebajado no sería menor que el normal"
+
+#: includes/class-swbpe-admin.php
+msgid "Search by name or SKU. A variable product includes all its variations."
+msgstr "Busque por nombre o SKU. Un producto variable incluye todas sus variaciones."
 
 #: includes/class-swbpe-admin.php
 msgid "Searching…"

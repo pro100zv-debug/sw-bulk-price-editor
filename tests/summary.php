@@ -16,6 +16,7 @@ $GLOBALS['es'] = array(
 	'Regular price'             => 'Precio normal',
 	'Sale price'                => 'Precio rebajado',
 	'Categories'                => 'Categorías',
+	'Products'                  => 'Productos',
 	'Remove sale price'         => 'Quitar precio rebajado',
 	'Ending in .99'             => 'Terminado en ,99',
 	'−%s%% from regular price'  => '−%s%% sobre el precio normal',
@@ -60,6 +61,11 @@ check(
 	'Remove sale price',
 	SWBPE_Admin::display_summary( array( 'summary' => 'Sale price: Remove sale price', 'rule' => $rule( 'sale', 'clear_sale', null ) ) ),
 	'Precio rebajado: Quitar precio rebajado'
+);
+check(
+	'Russian products label shown in Spanish',
+	SWBPE_Admin::display_summary( array( 'summary' => 'Обычная цена: = 21 · Товары: Deep Wheel, Eco Urbano', 'rule' => $rule( 'regular', 'set', 21 ) ) ),
+	'Precio normal: = 21 · Productos: Deep Wheel, Eco Urbano'
 );
 check(
 	'Broken rule keeps stored text',

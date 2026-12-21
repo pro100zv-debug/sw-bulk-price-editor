@@ -83,6 +83,12 @@ TR = {
     "Price stays the same": ("El precio no cambia", "Цена не меняется"),
     "Private": ("Privado", "Личный"),
     "Product": ("Producto", "Товар"),
+    "Products": ("Productos", "Товары"),
+    "All products": ("Todos los productos", "Все товары"),
+    "Search by name or SKU. A variable product includes all its variations.": (
+        "Busque por nombre o SKU. Un producto variable incluye todas sus variaciones.",
+        "Поиск по названию или артикулу. Вариативный товар включает все свои вариации.",
+    ),
     "Product status": ("Estado del producto", "Статус товара"),
     "Product types": ("Tipos de producto", "Типы товаров"),
     "Published": ("Publicado", "Опубликован"),

@@ -327,6 +327,14 @@ check( 'parent-level color (variations only by size)', $q( array( 'cat_tt' => ar
 check( 'parent-level color + variation size', $q( array( 'cat_tt' => array( 13 ), 'attrs' => array( $color( array( 'manzana', 'verde' ), array( 23, 22 ) ), $talla( array( 'm' ), array( 30 ) ) ) ) ), array( 401, 411 ) );
 check( 'parent-level color, works without "Any" too', $q( array( 'cat_tt' => array( 13 ), 'include_any' => false, 'attrs' => array( $color( array( 'verde' ), array( 22 ) ) ) ) ), array( 411 ) );
 
+check( 'one simple product', $q( array( 'products' => array( 100 ) ) ), array( 100 ) );
+check( 'one variable product = its variations', $q( array( 'products' => array( 200 ) ) ), array( 201, 202, 203, 204, 206 ) );
+check( 'products + attribute', $q( array( 'products' => array( 200, 300 ), 'attrs' => array( $color( array( 'negro' ), array( 20 ) ), $talla( array( 'm' ), array( 30 ) ) ) ) ), array( 201, 204, 206, 301 ) );
+check( 'products + other category = nothing', $q( array( 'products' => array( 100 ), 'cat_tt' => array( 11 ) ) ), array() );
+check( 'variable product with only simple type = nothing', $q( array( 'products' => array( 200 ), 'types' => array( 'simple' ) ) ), array() );
+$pf = SWBPE_Query::parse_filters( array( 'types' => array( 'simple' ), 'statuses' => array( 'publish' ), 'products' => array( '200', 'x', '200', '0' ) ) );
+check( 'products parsed', $pf['products'], array( 200 ) );
+
 $rows = SWBPE_Query::fetch_rows( array( 101, 203 ), $db );
 check( 'fetch_rows prices', array( $rows[101]['regular'], $rows[101]['sale'], $rows[203]['sale'], $rows[203]['parent'] ), array( '12', '9', '14', 200 ) );
 

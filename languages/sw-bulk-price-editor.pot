@@ -25,6 +25,10 @@ msgid "All categories"
 msgstr ""
 
 #: includes/class-swbpe-admin.php
+msgid "All products"
+msgstr ""
+
+#: includes/class-swbpe-admin.php
 msgid "Any value"
 msgstr ""
 
@@ -213,6 +217,10 @@ msgid "Product types"
 msgstr ""
 
 #: includes/class-swbpe-admin.php
+msgid "Products"
+msgstr ""
+
+#: includes/class-swbpe-admin.php
 msgid "Published"
 msgstr ""
 
@@ -242,6 +250,10 @@ msgstr ""
 
 #: includes/class-swbpe-admin.php
 msgid "Sale price would not be lower than regular price"
+msgstr ""
+
+#: includes/class-swbpe-admin.php
+msgid "Search by name or SKU. A variable product includes all its variations."
 msgstr ""
 
 #: includes/class-swbpe-admin.php
