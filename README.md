@@ -4,7 +4,7 @@
 
 Plugin de WooCommerce para cambiar precios en masa: filtras productos por categoría y atributos (por ejemplo, color Negro o Blanco y talla M) y cambias el precio normal o rebajado de todos de una vez. Cambia los mismos datos que editarías a mano en cada producto, sin cargar la tienda.
 
-**Documentación completa y descarga:** [sergioweb.es/plugins/sw-bulk-price-editor](https://sergioweb.es/plugins/sw-bulk-price-editor/) · Desarrollado por [SergioWeb](https://sergioweb.es/)
+**Página del plugin y descarga:** [sergioweb.eu/plugins](https://sergioweb.eu/plugins/) · Desarrollado por [SergioWeb](https://sergioweb.eu/)
 
 ## Funciones
 
